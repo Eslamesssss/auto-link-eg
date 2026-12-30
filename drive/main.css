@@ -1,0 +1,46 @@
+#journey{height:405vh;height:405svh;background:#04070b}
+#film{position:sticky;top:0;height:100vh;height:100svh;isolation:isolate;overflow:hidden;user-select:none;color:#fff;background:#04070b}
+#film .stage,#film canvas,#film:before,#film:after{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#film .stage{z-index:-3;background:#06090e url(cairo.webp) center/cover}
+#film .stage div{position:absolute;inset:0;background:center/cover;will-change:transform,opacity}
+#film:after{content:"";z-index:-1;background:linear-gradient(180deg,#01040b88,transparent 19%,transparent 75%,#010309b8)}
+#film:before{content:"";background:linear-gradient(270deg,#02050bd9,rgba(3,6,12,.52) 26%,transparent 59%);opacity:var(--mask,1);z-index:-2}
+.filmLogo{position:absolute;left:5%;top:max(3.2vh,env(safe-area-inset-top));width:clamp(154px,13.5vw,225px);z-index:1}
+.frame{position:absolute;text-shadow:0 3px 28px #0007;will-change:opacity,transform}
+.frame:not(.opening){opacity:0}
+.opening,.end{right:6%;top:42%;transform:translateY(-50%)}
+.opening h2{font-size:clamp(3rem,min(5.8vw,11.1vh),8rem);line-height:1.21}
+.frame span{color:#ff2638}
+.frame p{font-size:clamp(1.06rem,1.55vw,1.67rem);margin-top:.85em;color:#f1f3f6}
+.scene{inset:auto 0 15.5%;text-align:center;text-shadow:0 3px 26px #000,0 0 12px #000}
+.scene:before{position:absolute;inset:-9vh 0 -17vh;content:"";z-index:-1;background:linear-gradient(transparent,#020409a6 40%,#020409bd 70%,transparent)}
+.scene h2,.end h2{font-size:clamp(2.1rem,min(4vw,8vh),6rem)}
+.scene p{margin-top:.32em}
+.end{top:54%;right:5%}.end p{font-size:clamp(1rem,1.3vw,1.38rem)}
+.hint{position:absolute;bottom:max(4.8vh,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:12px;white-space:nowrap;text-shadow:0 2px 6px #000}
+.hint svg{height:29px;width:20px}.hint path{stroke:#ff3543;stroke-width:3;animation:roll 2s ease-in-out infinite}
+.hint span:last-child,.finished .hint span:first-of-type{display:none}.finished .hint span:last-child{display:block}
+.rail{position:absolute;bottom:0;left:0;right:0;height:3px;background:#ffffff24}
+.rail:before{content:"";display:block;height:100%;background:#fa172b;transform:scaleX(var(--progress,0));transform-origin:left}
+@keyframes roll{0%,100%{transform:translateY(0)}60%{transform:translateY(7px)}}
+html[lang=en] .opening h2{font-size:min(5.1vw,11vh);line-height:1.06}
+html[lang=en] .end{max-width:39%}
+html[lang=en] .end h2{font-size:min(4.15vw,8vh);line-height:1.16}
+@media(max-aspect-ratio:4/5){#film .stage{background-image:url(cairoM.webp)}}
+@media(max-aspect-ratio:1/1){
+ #film:before{background:linear-gradient(#03081078,transparent 42%)}
+ #film.finished:before{background:linear-gradient(0deg,#030508fa 6%,#030508de 34%,transparent 60%)}
+ .filmLogo{width:clamp(133px,38vw,195px)}
+ .opening,.end,html[lang=en] .end{right:0;left:0;max-width:none;width:100%;text-align:center}
+ .opening{top:23%}
+ .opening h2,html[lang=en] .opening h2{font-size:clamp(2.25rem,min(10.7vw,6svh),5.3rem)}
+ .frame p,.end p{margin:.55em auto 0;font-size:clamp(1rem,3.5vw,1.25rem);width:92%;text-wrap:balance}
+ .end{top:auto;bottom:15%;transform:none}
+ .end h2,.scene h2,html[lang=en] .end h2{font-size:clamp(1.8rem,8.1vw,4rem)}
+ .scene{bottom:18%}
+ .hint{font-size:.93rem}
+}
+@media(max-height:540px) and (orientation:landscape){.filmLogo{width:125px}.opening h2{font-size:10vh}.frame p{font-size:1rem;margin-top:.4em}.scene{bottom:18%}.end{max-width:45vw}.hint{font-size:.88rem}}
+@media(prefers-reduced-motion:reduce){.hint path{animation:none}}
+
+#film .stage div{backface-visibility:hidden;transform-origin:center;will-change:transform,opacity}

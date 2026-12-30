@@ -1,0 +1,102 @@
+html{color-scheme:only light;--paper:#fff;--stroke:#dfe1e6}
+html[data-theme=dark]{--ink:#f4f6fc;--muted:#b8c2d0;--paper:#090e17;--cool:#131b28;--stroke:#303a49;color-scheme:dark}
+html,body,header,nav,dialog{background:var(--paper);color:var(--ink)}
+.top{gap:10px}nav{gap:clamp(14px,1.55vw,32px)}
+.preferences{display:flex;gap:4px;align-items:center}
+.preferences button{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-size:.95rem;font-weight:900}
+#theme{background:var(--cool)}#theme svg{height:20px}
+.preferences button:hover,#theme:hover{color:var(--red)}
+.sun,[data-theme=dark] .moon{display:none}
+[data-theme=dark] .sun{display:block}
+[data-theme=dark] header{box-shadow:0 1px 0 var(--stroke)}
+[data-theme=dark] .plain,[data-theme=dark] #result,[data-theme=dark] nav .current,[data-theme=dark] nav a:hover,[data-theme=dark] nav button:hover,[data-theme=dark] summary:after{color:#ff6879}
+[data-theme=dark] nav small{background:#50202c;color:#ffadb6}
+[data-theme=dark] .types button{background:#151d2b;border-color:var(--stroke);padding:0 0 14px}
+[data-theme=dark] .car{background-color:#f0f3f7;mix-blend-mode:normal;mask:none;margin-bottom:13px;filter:none}
+[data-theme=dark] .types button:hover{border-color:#ff6776;color:#ff6776}
+[data-theme=dark] .types button:hover .car{transform:scale(1.035)}
+[data-theme=dark] .night,[data-theme=dark] footer{background:#05080e}
+[data-theme=dark] .hero{background-color:#040406}
+details,.calc{border-color:var(--stroke)}
+input:not([type=checkbox]),select,textarea{background:var(--paper);border-color:var(--stroke)}
+.finance{padding:0}
+.calc .caption{margin-top:10px}
+#partners{margin-top:clamp(42px,4.2vw,72px);border-top:1px solid var(--stroke);padding-top:38px}
+#partners h2{font-size:clamp(1.6rem,2.1vw,2.4rem)}
+#partners h3{margin-block:20px 14px;color:var(--muted);font-size:1rem;font-weight:600}
+.partnerList{display:grid;grid-template-columns:2fr 1fr;gap:24px}
+.bankRow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.partnerList>div:first-child .bankRow{grid-template-columns:repeat(6,minmax(0,1fr))}
+.provider{text-align:center;display:grid;align-content:start;gap:9px;justify-items:center}
+.provider img{width:100%;height:76px;object-fit:scale-down;background:#fff;filter:brightness(1.072);padding:7px 8px;border-radius:11px;outline:1px solid #00000011}
+.provider bdi{font-size:.88rem;font-weight:600;line-height:1.4}
+.docs{margin:0 0 4px;gap:7px 9px}
+.docs legend{margin-bottom:8px}
+.docs label{display:flex;align-items:center;gap:7px;background:var(--cool);border-radius:8px;border:1px solid transparent;padding:8px 9px;cursor:pointer;font-size:.94rem}
+.docs label:last-child{grid-column:1/-1}
+.docs input{flex:none;margin:0;width:17px;height:17px}
+.docs label:has(:checked){border-color:#f63d4c}
+.foot .fb{margin:0;margin-inline-start:12px}
+.foot a{display:inline-flex}
+html[lang=en]{line-height:1.55}
+html[lang=en] nav{font-size:.95rem}
+html[lang=en] .pitch{margin-left:auto}
+html[lang=en] .pitch h1{font-size:clamp(2.45rem,4.6vw,5.6rem);line-height:1.08}
+html[lang=en] .pitch p{line-height:1.55}
+html[lang=en] input[inputmode=numeric]{text-align:left}
+html[lang=en] .appText{grid-column:1;grid-row:1}
+html[lang=en] .appText p,html[lang=en] .info p,html[lang=en] .story>div>p{line-height:1.63}
+html[lang=en] .btn{padding-inline:20px}
+html[lang=en] .docs label{line-height:1.3;min-height:46px}
+html[lang=en] .calc label,html[lang=en] .grid label{font-size:.94rem}
+html[lang=en] .calc fieldset label,html[lang=en] .grid>label{display:flex;flex-direction:column;justify-content:space-between}
+html[lang=en] #partners bdi{font-size:.85rem}
+@media(max-width:1280px){
+.top{width:95%}.top .logo{width:145px}nav{gap:13px}nav,html[lang=en] nav{font-size:.91rem}
+.chat{padding-inline:13px!important}.preferences{gap:0}
+.partnerList{grid-template-columns:1fr}.partnerList>div:nth-child(2){width:calc(50% - 4px)}.partnerList{gap:3px}
+}
+@media(max-width:1120px){
+#burger{display:grid}.preferences{margin-inline-start:auto}
+.chat{margin:0}
+nav{display:none;position:absolute;right:0;left:0;top:100%;box-shadow:0 15px 20px #0001;padding:12px 5% 20px;max-height:80dvh;overflow:auto}
+nav.open{display:grid;gap:0}nav a,nav button{text-align:start;padding:11px 0;font-size:1rem}nav a.current:after{display:none}
+html[lang=en] .actions .btn{padding-inline:13px}
+}
+@media(max-width:980px){
+ .partnerList>div:first-child .bankRow{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:20px}
+ .partnerList>div:nth-child(2){width:100%}
+ html[lang=en] .pitch h1{font-size:4.65vw}
+}
+@media(max-width:760px){
+.top{gap:7px;width:92%}.top .logo{width:min(36vw,154px)}
+html[lang=en] .pitch h1{font-size:clamp(2.35rem,9.4vw,3.3rem)}
+html[lang=en] .appText{grid-area:2/1}
+html[lang=en] .calc .title{flex-wrap:wrap;gap:9px}
+html[lang=en] .calc .title h3{font-size:1.1rem}
+#partners{margin-top:30px;padding-top:28px}.provider img{height:65px}
+.docs label{font-size:.86rem;padding:7px 6px}
+}
+@media(max-width:560px){
+.top .chat span{display:none}.top .chat{height:37px;min-height:0;width:37px;padding:0!important}
+.top .chat svg{width:21px}
+.preferences button,#burger{width:36px;height:36px}
+.top{gap:6px}.provider img{padding:6px 4px}
+}
+@media(max-width:350px){.top{gap:3px}.preferences button{width:32px}.top .logo{width:34vw}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.provider img[src="contact.webp"]{object-fit:cover;padding-inline:max(0px,calc(50% - 58px));filter:brightness(1.09)}
+.routes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:clamp(32px,4vw,60px);padding-bottom:clamp(30px,3.5vw,54px);border-bottom:1px solid var(--stroke)}
+.routes>div{display:flex;flex-direction:column;align-items:flex-start;padding-inline-end:4vw}
+.routes>div+div{border-inline-start:1px solid var(--stroke);padding-inline:4vw 0}
+.routes h3{font-size:clamp(1.28rem,1.84vw,2rem)}
+.routes p{color:var(--muted);margin:12px 0 16px;font-size:clamp(1rem,1.14vw,1.28rem);line-height:1.8}
+.routes button{margin-top:auto;font-weight:900}
+.routes button:after{content:'←';display:inline-block;margin-inline-start:10px;font-family:Arial}
+html[lang=en] .routes button:after{content:'→'}
+@media(max-width:760px){
+.routes{grid-template-columns:1fr;gap:24px}
+.routes>div,.routes>div+div{padding:0;border:0}
+.routes>div+div{border-top:1px solid var(--stroke);padding-top:24px}
+.routes p{margin:8px 0 10px}
+}
