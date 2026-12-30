@@ -103,7 +103,7 @@ const phrases={
   "خليك من أوّل الناس": "Get notified at launch",
   "اطلب من فريق أوتو لينك يبلّغك على واتساب لما التطبيق ينزل.": "Ask the Auto Link team to message you on WhatsApp when the app launches.",
   "مهتم بتطبيق أوتو لينك. ياريت تبلغوني هنا على واتساب وقت الإطلاق.": "Please notify me on WhatsApp when the Auto Link app launches.",
-  "<p>حاسبة التقسيط بتشتغل في متصفحك. الموقع بيحفظ اختيار اللغة على جهازك بس، ومش بيخزّن أرقام العروض أو بيانات النماذج على خادم.</p><p>لما تضغط على فتح واتساب، نص الرسالة بينتقل لواتساب. إنت اللي بتختار تبعته لفريق أوتو لينك أو تقفل المحادثة. طلب التنبيه بيتابعُه الفريق من خلال الرسائل.</p><p>ما تبعتش أرقام بطاقات أو صور مستندات شخصية في نموذج الاستفسار. لو عايز تلغي طلب التنبيه، كلّمنا على <bdi>01155561554</bdi>.</p>": "<p>The calculator runs in your browser. Your device remembers your language preference. The site does not store your quotes or inquiry details on a server.</p><p>Opening WhatsApp passes your draft to WhatsApp. You decide whether to send it to Auto Link. Our team handles launch notifications through these messages.</p><p>Leave out personal document images and ID or card numbers. To cancel a notification request, call <bdi>01155561554</bdi>.</p>",
+  "<p>حاسبة التقسيط بتشتغل في متصفحك. الموقع بيحفظ اختيار اللغة والمظهر على جهازك بس، ومش بيخزّن أرقام العروض أو بيانات النماذج على خادم.</p><p>لما تضغط على فتح واتساب، نص الرسالة بينتقل لواتساب. إنت اللي بتختار تبعته لفريق أوتو لينك أو تقفل المحادثة. طلب التنبيه بيتابعُه الفريق من خلال الرسائل.</p><p>ما تبعتش أرقام بطاقات أو صور مستندات شخصية في نموذج الاستفسار. لو عايز تلغي طلب التنبيه، كلّمنا على <bdi>01155561554</bdi>.</p>": "<p>The calculator runs in your browser. Your device remembers the language and theme you choose. The site does not store your quotes or inquiry details on a server.</p><p>Opening WhatsApp passes your draft to WhatsApp. You decide whether to send it to Auto Link. Our team handles launch notifications through these messages.</p><p>Leave out personal document images and ID or card numbers. To cancel a notification request, call <bdi>01155561554</bdi>.</p>",
   "<img alt=\"الشاشة الرئيسية لتطبيق أوتو لينك\" src=\"app-home.webp\" width=\"789\" height=\"1536\" class=\"appShot\">": "<img alt=\"Auto Link app home screen\" src=\"app-home.webp\" width=\"789\" height=\"1536\" class=\"appShot\">",
   "</p><div class=\"grid\"></div><button class=\"btn\" type=\"submit\">راجع الرسالة</button>": "</p><div class=\"grid\"></div><button class=\"btn\" type=\"submit\">Review message</button>",
   "بطاقة رقم قومي": "National ID card",
@@ -228,6 +228,7 @@ function setupPreferences(){
  theme.onclick=()=>{
    root.dataset.theme=root.dataset.theme==='dark'?'light':'dark';
    renderTheme();
+   try{localStorage.setItem('autolink:mode',root.dataset.theme)}catch{}
  };
  renderLanguage();renderTheme();
 }

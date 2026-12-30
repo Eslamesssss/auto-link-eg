@@ -1,4 +1,4 @@
-html{color-scheme:only light;--paper:#fff;--stroke:#dfe1e6}
+html{--paper:#fff;--stroke:#dfe1e6}
 html[data-theme=dark]{--ink:#f4f6fc;--muted:#b8c2d0;--paper:#090e17;--cool:#131b28;--stroke:#303a49;color-scheme:dark}
 html,body,header,nav,dialog{background:var(--paper);color:var(--ink)}
 .top{gap:10px}nav{gap:clamp(14px,1.55vw,32px)}
